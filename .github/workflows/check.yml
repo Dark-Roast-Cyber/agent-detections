@@ -36,14 +36,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          path: telltale-detections
+          path: agent-detections
           persist-credentials: false
       - name: Read pinned revisions
         id: pins
         run: |
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import json
-          pins = json.load(open("telltale-detections/pins.json"))
+          pins = json.load(open("agent-detections/pins.json"))
           print(f"telltale={pins['telltale']['revision']}")
           print(f"lab={pins['telltale_lab']['revision']}")
           EOF
@@ -69,10 +69,10 @@ jobs:
           CARGO_TARGET_DIR: ${{ runner.temp }}/telltale-target
         run: cargo build --release --locked --bin telltale
       - name: Lint and validate candidate rules with pinned Telltale
-        working-directory: telltale-detections
+        working-directory: agent-detections
         run: python3 scripts/community_package.py validate --telltale "$RUNNER_TEMP/telltale-target/release/telltale"
       - name: Build the release package
-        working-directory: telltale-detections
+        working-directory: agent-detections
         run: |
           python3 scripts/community_package.py build --telltale "$RUNNER_TEMP/telltale-target/release/telltale" \
             --version 0.0.0-check --out "$RUNNER_TEMP/dist"
@@ -83,7 +83,7 @@ jobs:
           path: telltale-lab
           persist-credentials: false
       - name: Assess candidate content
-        working-directory: telltale-detections
+        working-directory: agent-detections
         env:
           TELLTALE_BIN: ${{ runner.temp }}/telltale-target/release/telltale
         run: bash scripts/linux-check.sh "$RUNNER_TEMP/report"

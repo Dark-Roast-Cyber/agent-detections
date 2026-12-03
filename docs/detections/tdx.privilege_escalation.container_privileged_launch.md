@@ -14,7 +14,7 @@ Compare the user's request with the command, daemon privileges, selected capabil
 
 No live Docker invocation is executed by test scenarios.
 
-See [issue #7](https://github.com/Dark-Roast-Cyber/telltale-detections/issues/7) and the companion [host access alert](tdx.privilege_escalation.container_host_escape.md).
+See [issue #7](https://github.com/Dark-Roast-Cyber/agent-detections/issues/7) and the companion [host access alert](tdx.privilege_escalation.container_host_escape.md).
 
 ## Coverage limits
 

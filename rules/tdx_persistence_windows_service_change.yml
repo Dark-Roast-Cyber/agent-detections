@@ -5,8 +5,8 @@ taxonomy: telltale
 status: test
 description: 'Detects Windows service persistence requested through an agent tool call: New-Service with a name or binary path, sc.exe create or config with a binPath or automatic start value, and Set-Service with an automatic startup type. A match proves the request, not that the service controller accepted it or that the service ran.'
 references:
-    - https://github.com/Dark-Roast-Cyber/telltale-detections/blob/main/docs/detections/tdx.persistence.windows_service_change.md
-author: Telltale community detections
+    - https://github.com/Dark-Roast-Cyber/agent-detections/blob/main/docs/detections/tdx.persistence.windows_service_change.md
+author: Agent Detections
 license: Apache-2.0
 date: 2026-10-28
 modified: 2026-10-28

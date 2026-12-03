@@ -5,12 +5,12 @@ taxonomy: telltale
 status: experimental
 description: 'A hunt for agent shell tool requests that start a container with privileged mode, host PID mode, broad capabilities, relaxed confinement, or the Docker socket mounted, on a local or remote daemon, and for curl requests to the Docker socket. These are host-access prerequisites; a match does not prove that a container started or that isolation was bypassed.'
 references:
-    - https://github.com/Dark-Roast-Cyber/telltale-detections/blob/main/docs/detections/tdx.privilege_escalation.container_privileged_launch.md
+    - https://github.com/Dark-Roast-Cyber/agent-detections/blob/main/docs/detections/tdx.privilege_escalation.container_privileged_launch.md
     - https://docs.docker.com/reference/cli/docker/container/run/
     - https://docs.docker.com/engine/security/protect-access/
-    - https://github.com/Dark-Roast-Cyber/telltale-detections/issues/7
-    - https://github.com/Dark-Roast-Cyber/telltale-detections/blob/main/docs/detections/tdx.privilege_escalation.container_host_escape.md
-author: Telltale community detections
+    - https://github.com/Dark-Roast-Cyber/agent-detections/issues/7
+    - https://github.com/Dark-Roast-Cyber/agent-detections/blob/main/docs/detections/tdx.privilege_escalation.container_host_escape.md
+author: Agent Detections
 license: Apache-2.0
 date: 2026-11-03
 modified: 2026-11-18

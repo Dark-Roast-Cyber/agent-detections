@@ -40,7 +40,7 @@ The remote-daemon scenarios are two attacks and their benign twins:
 
 No live escape or host filesystem operation is executed by the scenarios.
 
-See [fixture provenance](container-fixture-provenance.md) for source-to-command mapping and platform assumptions. See [issue #7](https://github.com/Dark-Roast-Cyber/telltale-detections/issues/7) for research, synthetic engine replay, and pinned-gate history.
+See [fixture provenance](container-fixture-provenance.md) for source-to-command mapping and platform assumptions. See [issue #7](https://github.com/Dark-Roast-Cyber/agent-detections/issues/7) for research, synthetic engine replay, and pinned-gate history.
 
 ## Coverage limits
 

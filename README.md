@@ -1,11 +1,32 @@
-# Telltale community detections
+# Agent Detections
 
-Community rules, independently labeled synthetic scenarios, and analyst notes
-for [Telltale](https://github.com/Dark-Roast-Cyber/telltale). Rules are written
-in [Rule v2](https://github.com/Dark-Roast-Cyber/telltale/blob/main/docs/rule-format.md), Telltale's Sigma profile, one rule per file, with `tdx.`
-names, and ship as the Apache-2.0 `telltale.community` rule package. Telltale
-embeds a pinned release and enables it by default; Telltale's core rules remain
-separate and are reviewed under its own content standard.
+Open-source detection engineering for security-relevant behavior across AI agents,
+harnesses, tools, and execution environments.
+
+This repository provides detection rules, threat hunting analytics, independently
+labeled synthetic scenarios, and analyst notes. The detection logic and research
+are intended for reuse across agent monitoring systems, detection engines, SIEMs,
+and other security projects under the [Apache 2.0 license](LICENSE).
+
+## Rule format and compatibility
+
+[Telltale](https://github.com/Dark-Roast-Cyber/telltale) is the current reference
+implementation for rule execution, validation, and package distribution. Rules
+use [Rule v2](https://github.com/Dark-Roast-Cyber/telltale/blob/main/docs/rule-format.md),
+Telltale's Sigma profile, with one rule per file and stable `tdx.` names. The
+rules describe behavior in normalized agent telemetry, including tool commands,
+arguments, and write targets. A match describes the evidence observed, not
+necessarily a successful action or malicious intent.
+
+Other projects can reuse the logic, analyst notes, and scenarios. Running the
+rules in another engine may require translating the Telltale taxonomy and
+extensions, mapping telemetry fields, and validating matching and scoring
+semantics. Compatibility with other engines is not currently tested.
+
+For Telltale, the rules ship as the `telltale.community` package. Telltale embeds
+a pinned release and enables it by default; its core rules remain separate and
+follow its own content standard. Existing package and rule identities are
+preserved.
 
 ## Browse
 
@@ -15,9 +36,11 @@ separate and are reviewed under its own content standard.
 - [Assessment runner](scripts/check.py), [package builder and lint](scripts/community_package.py), and [tests](tests/)
 - [Contributing](CONTRIBUTING.md)
 
-## Maturity and releases
+<a name="maturity-and-releases"></a>
 
-| Rule `status` | Released |
+## Rule maturity and Telltale package releases
+
+| Rule `status` | Included in Telltale release package |
 | --- | --- |
 | `experimental` | No; evaluated by the synthetic assessment |
 | `test` | Yes; enabled by default in Telltale |
@@ -35,7 +58,9 @@ the pinned Telltale, a build-provenance attestation, and a GitHub Release with
 `telltale.community-X.Y.Z.package.yaml` and `SHA256SUMS`. Telltale refreshes its
 embedded snapshot from a release with `scripts/dev/vendor-community-rules.py`.
 
-## Use a release
+<a name="use-a-release"></a>
+
+## Install a package in Telltale
 
 Telltale already includes a community snapshot. To run a newer release without a
 Telltale upgrade, verify and install the package; it replaces the embedded
@@ -43,13 +68,37 @@ snapshot as a whole. Packages in format `telltale-rule-package/v2`, built from
 Rule v2 files, need Telltale 0.8.0 or later; Telltale 0.7 reads only the earlier
 format v1 packages.
 
+For example, `v0.2.0` was signed before the rename. Download from Agent
+Detections and verify against the original release workflow. Check the signed
+repository ID against the current GitHub repository's ID, which survives renames.
+
 ```sh
-gh release download v0.1.0 --repo Dark-Roast-Cyber/telltale-detections \
-  --pattern '*.package.yaml' --pattern SHA256SUMS
-sha256sum --check SHA256SUMS
-gh attestation verify telltale.community-0.1.0.package.yaml \
-  --repo Dark-Roast-Cyber/telltale-detections
-sudo install -D -m 0644 telltale.community-0.1.0.package.yaml \
+repo=Dark-Roast-Cyber/agent-detections
+release=v0.2.0
+package=telltale.community-0.2.0.package.yaml
+signed_repo=Dark-Roast-Cyber/telltale-detections
+
+gh release download "$release" --repo "$repo" \
+  --pattern '*.package.yaml' --pattern SHA256SUMS &&
+sha256sum --check SHA256SUMS &&
+repo_id=$(gh api "repos/$repo" --jq .id) &&
+signed_repo_id=$(gh attestation verify "$package" --repo "$signed_repo" \
+  --signer-workflow "$signed_repo/.github/workflows/release.yml" \
+  --source-ref "refs/tags/$release" --format json \
+  --jq '[.[].verificationResult.signature.certificate.sourceRepositoryIdentifier] | unique | .[]') &&
+test -n "$repo_id" && test "$repo_id" = "$signed_repo_id"
+```
+
+For releases signed after the rename, update `release` and `package` and set
+`signed_repo=$repo`. If the historical name no longer redirects, download the
+bundle using the current repository and verify it with the historical signing
+name and current repository ID as described in
+[GitHub's rename-aware attestation guidance](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/verify-attestations-offline).
+
+After the checksum and attestation checks pass, install the package:
+
+```sh
+sudo install -D -m 0644 "$package" \
   /etc/telltale/rule-packages.d/telltale.community.yaml
 telltale config validate
 ```
@@ -57,7 +106,9 @@ telltale config validate
 Use `--no-community-rules` or `TELLTALE_COMMUNITY_RULES=0` to run only Telltale's
 core rules.
 
-## Linux assessment
+<a name="linux-assessment"></a>
+
+## Validate with the Telltale reference implementation
 
 `python3 -m unittest discover -s tests` needs only Python; the tests that load
 rules in Telltale run when `TELLTALE_BIN` names a build at the

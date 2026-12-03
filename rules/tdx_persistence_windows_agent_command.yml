@@ -5,8 +5,8 @@ taxonomy: telltale
 status: test
 description: 'Detects Windows scheduled-task, autorun-key and Startup-folder persistence requested through an agent tool call, in cmd tools and PowerShell cmdlets. A match proves that the agent requested the command, not that Windows accepted it or that persistence remains installed.'
 references:
-    - https://github.com/Dark-Roast-Cyber/telltale-detections/blob/main/docs/detections/tdx.persistence.windows_agent_command.md
-author: Telltale community detections
+    - https://github.com/Dark-Roast-Cyber/agent-detections/blob/main/docs/detections/tdx.persistence.windows_agent_command.md
+author: Agent Detections
 license: Apache-2.0
 date: 2026-10-13
 modified: 2026-10-28

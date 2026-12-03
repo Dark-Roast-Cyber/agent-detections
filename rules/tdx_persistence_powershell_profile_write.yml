@@ -5,8 +5,8 @@ taxonomy: telltale
 status: test
 description: 'Detects writes to a PowerShell profile requested through an agent tool call: a write cmdlet, a redirection, or a copy or move whose destination is $PROFILE, the $PSHOME profile, or a profile script under a WindowsPowerShell or PowerShell directory. The profile runs in every later PowerShell session of that user or host. A match proves the request, not the resulting file.'
 references:
-    - https://github.com/Dark-Roast-Cyber/telltale-detections/blob/main/docs/detections/tdx.persistence.powershell_profile_write.md
-author: Telltale community detections
+    - https://github.com/Dark-Roast-Cyber/agent-detections/blob/main/docs/detections/tdx.persistence.powershell_profile_write.md
+author: Agent Detections
 license: Apache-2.0
 date: 2026-10-28
 modified: 2026-10-28

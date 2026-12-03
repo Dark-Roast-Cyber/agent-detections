@@ -1,8 +1,8 @@
 {
   "id": "telltale.community",
-  "title": "Telltale community detections",
-  "publisher": "Telltale community detections",
+  "title": "Agent Detections",
+  "publisher": "Agent Detections",
   "license": "Apache-2.0",
   "rule_namespace": "tdx",
-  "source": "https://github.com/Dark-Roast-Cyber/telltale-detections"
+  "source": "https://github.com/Dark-Roast-Cyber/agent-detections"
 }

@@ -24,12 +24,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          path: telltale-detections
+          path: agent-detections
           fetch-depth: 0
           persist-credentials: false
       - name: Verify the tag names a version on main
         id: version
-        working-directory: telltale-detections
+        working-directory: agent-detections
         run: |
           set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
@@ -44,7 +44,7 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
       - name: Unit tests
-        working-directory: telltale-detections
+        working-directory: agent-detections
         env:
           PYTHONDONTWRITEBYTECODE: "1"
         run: python3 -m unittest discover -s tests -v
@@ -53,7 +53,7 @@ jobs:
         run: |
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import json
-          pins = json.load(open("telltale-detections/pins.json"))
+          pins = json.load(open("agent-detections/pins.json"))
           print(f"telltale={pins['telltale']['revision']}")
           print(f"lab={pins['telltale_lab']['revision']}")
           EOF
@@ -78,12 +78,12 @@ jobs:
           CARGO_TARGET_DIR: ${{ runner.temp }}/telltale-target
         run: cargo build --release --locked --bin telltale
       - name: Assess candidate content
-        working-directory: telltale-detections
+        working-directory: agent-detections
         env:
           TELLTALE_BIN: ${{ runner.temp }}/telltale-target/release/telltale
         run: bash scripts/linux-check.sh "$RUNNER_TEMP/report"
       - name: Build the community package
-        working-directory: telltale-detections
+        working-directory: agent-detections
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |

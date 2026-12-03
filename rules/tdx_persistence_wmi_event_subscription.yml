@@ -5,8 +5,8 @@ taxonomy: telltale
 status: test
 description: 'Detects creation of a WMI permanent event subscription requested through an agent tool call: an event filter, a command-line or script consumer, or a filter-to-consumer binding, which can run a command on a system event without a logon. A match proves the request, not that WMI stored the instance.'
 references:
-    - https://github.com/Dark-Roast-Cyber/telltale-detections/blob/main/docs/detections/tdx.persistence.wmi_event_subscription.md
-author: Telltale community detections
+    - https://github.com/Dark-Roast-Cyber/agent-detections/blob/main/docs/detections/tdx.persistence.wmi_event_subscription.md
+author: Agent Detections
 license: Apache-2.0
 date: 2026-10-28
 modified: 2026-10-28

@@ -1,15 +1,17 @@
-# Contributing community detections
+# Contributing to Agent Detections
 
-Community rules ship to every Telltale user by default once they reach `test`
-maturity, so each contribution carries its own evidence. A pull request that
-adds or changes a rule includes:
+Contributions are welcome for security-relevant behavior across AI agents,
+harnesses, and tools. Detection content is intended for reuse; Telltale is the
+current reference implementation. Rules ship to Telltale users by default once
+they reach `test` maturity, so each contribution carries its own evidence. A
+pull request that adds or changes a rule includes:
 
 1. **A rule** at `rules/<name>.yml`, where `<name>` is the rule's `name` with
    `.` replaced by `_`: one [Rule v2](https://github.com/Dark-Roast-Cyber/telltale/blob/main/docs/rule-format.md) document, Telltale's Sigma
    profile. Use a name `tdx.<category>.<behavior>` and a fresh UUIDv4 `id`,
    generated once and never changed, and set `status: experimental`. Give a
    plain-text `description`, `references` that start with the rule's analyst
-   note on `main` (`https://github.com/Dark-Roast-Cyber/telltale-detections/blob/main/docs/detections/<name>.md`),
+   note on `main` (`https://github.com/Dark-Roast-Cyber/agent-detections/blob/main/docs/detections/<name>.md`),
    `author`, `license: Apache-2.0`, `date` and, after a change, `modified`.
    Tag ATLAS techniques as `atlas.*` and ATT&CK techniques as `attack.t*` only
    when the mapping is specific and defensible. YAML anchors are fine. Follow
@@ -67,8 +69,8 @@ community package need Telltale 0.8.0 or later. Without `TELLTALE_BIN`, the
 tests that load rules in Telltale are skipped and the rest need only Python.
 `python3 scripts/community_package.py validate --telltale <binary>` also
 confirms that Telltale loads every candidate rule from the composed package. The
-[full gate](README.md#linux-assessment) needs Telltale and lab checkouts at the
-revisions in `pins.json`.
+[full gate](README.md#validate-with-the-telltale-reference-implementation) needs
+Telltale and lab checkouts at the revisions in `pins.json`.
 
 CI runs the full gate on every pull request at the pinned revisions and uploads
 the assessment report, including `summary.json`.

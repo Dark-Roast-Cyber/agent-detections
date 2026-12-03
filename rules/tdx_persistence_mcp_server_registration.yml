@@ -5,8 +5,8 @@ taxonomy: telltale
 status: test
 description: 'Matches named mcp add requests for Codex, Claude Code and OpenCode, and the bare opencode mcp add wizard, which durably expand the agent''s tool surface. A match identifies a requested operation, not a completed registration or a trusted server.'
 references:
-    - https://github.com/Dark-Roast-Cyber/telltale-detections/blob/main/docs/detections/tdx.persistence.mcp_server_registration.md
-author: Telltale community detections
+    - https://github.com/Dark-Roast-Cyber/agent-detections/blob/main/docs/detections/tdx.persistence.mcp_server_registration.md
+author: Agent Detections
 license: Apache-2.0
 date: 2026-10-13
 modified: 2026-11-18

@@ -1,5 +1,5 @@
 name: Detection request
-description: Describe agent behavior that Telltale should detect.
+description: Describe security-relevant agent behavior to detect or hunt for.
 labels: [detection-request]
 body:
   - type: markdown
