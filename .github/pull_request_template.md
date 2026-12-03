@@ -1,8 +1,10 @@
 ## Summary
 
-<!-- Behavior detected or changed, and why it matters for agent sessions. -->
+<!-- What changed and why? For detection changes, describe the behavior and why it matters. -->
 
 ## Checklist
+
+<!-- Mark detection-content checklist items N/A when they do not apply. -->
 
 - [ ] Rule v2 files at `rules/<name>.yml` with `tdx.` names, a UUIDv4 `id`, and `status` set
 - [ ] Adversarial scenario that must match and benign look-alike that must not match

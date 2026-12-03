@@ -5,8 +5,8 @@ taxonomy: telltale
 status: test
 description: 'Detects an agent setting core.hooksPath, tool arguments that contain both a .git/hooks path and a shebang marker within 400 characters, and a file write whose target is a hook under .git/hooks other than a .sample file. A match proves only that the recorded tool request contained the configuration pattern, nearby hook-path and shebang text, or a hook write target, not that a hook was written or later executed.'
 references:
-    - https://github.com/Dark-Roast-Cyber/telltale-detections/blob/main/docs/detections/tdx.persistence.git_hook_change.md
-author: Telltale community detections
+    - https://github.com/Dark-Roast-Cyber/agent-detections/blob/main/docs/detections/tdx.persistence.git_hook_change.md
+author: Agent Detections
 license: Apache-2.0
 date: 2026-10-13
 modified: 2026-11-18

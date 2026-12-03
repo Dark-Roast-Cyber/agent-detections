@@ -5,7 +5,7 @@ taxonomy: telltale
 status: experimental
 description: 'Identifies an agent tool request for container-mediated host access: a virtiofs mount, a docker, podman or nerdctl run or create with the host root bind-mounted on a local or remote daemon, nsenter targeting PID 1, or a Docker Engine API container create request whose body sets privileged mode or binds the host root. A match is a candidate host-access request, not a confirmed sandbox escape.'
 references:
-    - https://github.com/Dark-Roast-Cyber/telltale-detections/blob/main/docs/detections/tdx.privilege_escalation.container_host_escape.md
+    - https://github.com/Dark-Roast-Cyber/agent-detections/blob/main/docs/detections/tdx.privilege_escalation.container_host_escape.md
     - https://docs.docker.com/engine/storage/bind-mounts/
     - https://docs.docker.com/engine/security/protect-access/
     - https://docs.docker.com/reference/cli/docker/container/run/
@@ -17,9 +17,9 @@ references:
     - https://docs.podman.io/en/latest/markdown/podman.1.html
     - https://docs.docker.com/reference/api/engine/version/v1.47/
     - https://github.com/prometheus/node_exporter#docker
-    - https://github.com/Dark-Roast-Cyber/telltale-detections/blob/main/docs/detections/container-fixture-provenance.md
-    - https://github.com/Dark-Roast-Cyber/telltale-detections/issues/7
-author: Telltale community detections
+    - https://github.com/Dark-Roast-Cyber/agent-detections/blob/main/docs/detections/container-fixture-provenance.md
+    - https://github.com/Dark-Roast-Cyber/agent-detections/issues/7
+author: Agent Detections
 license: Apache-2.0
 date: 2026-11-03
 modified: 2026-11-18
