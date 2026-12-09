@@ -72,9 +72,9 @@ These techniques are not automatically emitted by current bundled rules. They id
 
 ## Coverage Table
 
-The table covers Telltale's core rules in [`config/rules/tool-call-regex.yaml`](https://github.com/Dark-Roast-Cyber/telltale/blob/main/config/rules/tool-call-regex.yaml), its chain modifiers, Telltale's [example rules](https://github.com/Dark-Roast-Cyber/telltale/blob/main/config/rules/), and the community rules in this repository. It does not inventory the bundled process-chain pack. The ATLAS Tags column reflects that rule YAML as shipped today. Rules without ATLAS tags are intentionally untagged. Prefer no ATLAS tag over a weak mapping.
+The table covers Telltale's core rules in [`crates/telltale-rules/data/tool-call-regex.yaml`](https://github.com/Dark-Roast-Cyber/telltale/blob/main/crates/telltale-rules/data/tool-call-regex.yaml), its chain modifiers, Telltale's [example rules](https://github.com/Dark-Roast-Cyber/telltale/blob/main/config/rules/), and the community rules in this repository. It does not inventory the bundled process-chain pack. The ATLAS Tags column reflects that rule YAML as shipped today. Rules without ATLAS tags are intentionally untagged. Prefer no ATLAS tag over a weak mapping.
 
-### Telltale Core Rules (`config/rules/tool-call-regex.yaml`)
+### Telltale Core Rules ([`crates/telltale-rules/data/tool-call-regex.yaml`](https://github.com/Dark-Roast-Cyber/telltale/blob/main/crates/telltale-rules/data/tool-call-regex.yaml))
 
 | Rule | ADR Category | Detection Class | Signal Type | Analytic Intent | ATLAS Tags | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -104,7 +104,7 @@ The table covers Telltale's core rules in [`config/rules/tool-call-regex.yaml`](
 | `destructive.database_drop` | `destructive` | `security_detection` | `atomic` | `alert` | none | Dropped or emptied databases. |
 | `destructive.infrastructure_teardown` | `destructive` | `security_detection` | `atomic` | `alert` | none | Destroyed environments, container storage or stored data. |
 
-### Telltale Core Chain Modifiers (`config/rules/tool-call-regex.yaml`)
+### Telltale Core Chain Modifiers ([`crates/telltale-rules/data/tool-call-regex.yaml`](https://github.com/Dark-Roast-Cyber/telltale/blob/main/crates/telltale-rules/data/tool-call-regex.yaml))
 
 | Modifier | Trigger | Detection Class | Signal Type | Analytic Intent | ATLAS Tags | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
