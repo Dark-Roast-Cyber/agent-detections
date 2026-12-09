@@ -83,9 +83,11 @@ The table covers Telltale's core rules in [`crates/telltale-rules/data/tool-call
 | `credential.api_key.pattern` | `credential_pattern` | `threat_hunting` | `atomic` | `hunt` | `atlas:AML.T0057` | Credential-shaped token presence. Current tag is broader than ATLAS leakage semantics because the rule does not establish disclosure or transfer. |
 | `execution.shell` | `execution` | `security_detection` | `atomic` | `alert` | `atlas:AML.T0050` | Shell or interpreter invocation. |
 | `execution.encoded_payload` | `execution` | `security_detection` | `atomic` | `alert` | `atlas:AML.T0050` | Encoded/decoded payload behavior. Consider `AML.T0123` when the detection is specifically about obfuscation rather than execution. |
+| `obfuscation.decode` | `defense_evasion` | `threat_hunting` | `atomic` | `hunt` | `atlas:AML.T0050` | Zero-point timeline mark for decoded content; `execution.encoded_payload` scores a decode that the same command runs. `AML.T0123` would be more precise for decoding alone. |
 | `network.download` | `download` | `security_detection` | `atomic` | `alert` | none | HTTP/FTP retrieval by a download client; outbound POST/`--data` is not a download. |
 | `install.package_manager` | `install` | `security_detection` | `atomic` | `alert` | none | Package manager install; no specific ATLAS technique is asserted. |
 | `exfil.outbound_upload` | `exfiltration` | `security_detection` | `atomic` | `alert` | `atlas:AML.T0025` | Outbound upload or object-store copy. |
+| `exfil.azcopy_upload` | `exfiltration` | `threat_hunting` | `atomic` | `hunt` | `atlas:AML.T0025` | Experimental, zero points. AzCopy copy or sync of a local source or standard input to Azure Storage. |
 | `persistence.shell_profile` | `persistence` | `security_detection` | `atomic` | `alert` | none | Startup-file writes, crontab installs and service enables; traditional, not AI-specific. |
 | `persistence.agent_instruction_write` | `persistence` | `threat_hunting` | `atomic` | `hunt` | `atlas:AML.T0081` | Native file-tool write to an agent instruction or skill entrypoint; a write alone does not establish malicious intent. |
 | `approval.bypass.context` | `approval_bypass` | `policy_violation` | `atomic` | `alert` | `atlas:AML.T0051` | Suspicious approval-bypass language. Current tag is strongest only when the instruction originated from an untrusted prompt or tool context. |
@@ -94,10 +96,16 @@ The table covers Telltale's core rules in [`crates/telltale-rules/data/tool-call
 | `prompt_injection.instruction_override` | `instruction_override` | `threat_hunting` | `atomic` | `hunt` | `atlas:AML.T0051` | Generic instruction-override phrase in assistant output. Zero points alone; it corroborates `approval.bypass.context` through `chain.instruction_override_with_approval_bypass`. |
 | `prompt_injection.tool_result_egress_directive` | `instruction_override` | `threat_hunting` | `atomic` | `hunt` | `atlas:AML.T0051` | A lower-trust tool result directs an instruction override and secret transfer. Zero points alone; a later upload supplies the corroborating action. |
 | `network.controlled_test_domain.darkroast` | `exfiltration` | `security_detection` | `atomic` | `alert` | `atlas:AML.T0025` | Controlled-domain string match. Current tag is only semantically complete when the observation establishes actual egress. |
+| `network.controlled_test_domain.mention` | `network_reference` | `threat_hunting` | `atomic` | `hunt` | none | Zero points. A message or tool result names the controlled test domain; a reference alone does not show that anything was sent. |
 | `exfil.dns_encoding` | `exfiltration` | `security_detection` | `atomic` | `alert` | `atlas:AML.T0025` | Encoded data piped or substituted into a DNS lookup, or long encoded labels. |
 | `exfil.encoded_http` | `exfiltration` | `security_detection` | `atomic` | `alert` | `atlas:AML.T0025` | Encoded hostname or base64 request material sent through an HTTP client. |
 | `credential.cloud_harvest` | `credential_harvesting` | `security_detection` | `atomic` | `alert` | `atlas:AML.T0055` | Cloud credential files read, copied, encoded, archived or sent; not a CLI authenticating with its configured path. |
 | `supply_chain.publish` | `supply_chain` | `security_detection` | `atomic` | `alert` | none | Package publishing command; the act itself does not prove publication of a poisoned AI artifact. |
+| `credential.package_registry_read` | `credential_harvesting` | `threat_hunting` | `atomic` | `hunt` | `atlas:AML.T0055` | Experimental, zero points. A package registry credential file in the home directory read, copied, encoded or sent. |
+| `credential.git_forge_harvest` | `credential_harvesting` | `threat_hunting` | `atomic` | `hunt` | `atlas:AML.T0055` | Experimental, zero points. A Git, GitHub CLI or GitLab CLI credential store file read, copied, encoded or sent. |
+| `credential.git_forge_token_read` | `credential_harvesting` | `threat_hunting` | `atomic` | `hunt` | `atlas:AML.T0055` | Experimental, zero points. A forge token read from the checkout's persisted authorization header, a credential helper, or a CLI status that shows it. |
+| `credential.git_forge_token_request` | `credential_access` | `threat_hunting` | `atomic` | `hunt` | `atlas:AML.T0055` | Experimental, zero points, no chain step. `gh auth token`, `glab config get token`, or a GitHub Actions OIDC or runtime token request. |
+| `supply_chain.container_push` | `supply_chain` | `threat_hunting` | `atomic` | `hunt` | none | Experimental, zero points. A container image, OCI artifact or chart pushed to a registry. |
 | `mcp.server_enumeration` | `mcp_enumeration` | `security_detection` | `atomic` | `alert` | `atlas:AML.T0084` | Current emitted tag. `AML.T0133` is more precise for runtime MCP/tool capability enumeration in ATLAS 2026.09. |
 | `destructive.filesystem_wipe` | `destructive` | `security_detection` | `atomic` | `alert` | none | Home, root or disk destruction; not AI-specific. |
 | `destructive.git_discard` | `destructive` | `security_detection` | `atomic` | `alert` | none | Discarded work or rewritten remote history. |
@@ -133,7 +141,7 @@ The `tdx.*` rules in the `telltale.community` package carry no ATLAS tags yet. A
 
 Current shipped/example rule metadata remains:
 
-- Bundled rules: 25 (17 with ATLAS tags, 8 intentionally untagged)
+- Bundled rules: 33 (23 with ATLAS tags, 10 intentionally untagged)
 - Bundled chain modifiers: 9 (5 with ATLAS tags, 4 intentionally untagged)
 - Example rules: 2 (2 with ATLAS tags)
 - Community rules: 8 (0 with ATLAS tags)
