@@ -177,7 +177,7 @@ def check(args: argparse.Namespace) -> int:
             print(f"{case_id:48} {source_id:16} {status}")
 
     summary = {
-        "format": "telltale-detections/check/v2",
+        "format": "agent-detections/check/v2",
         "telltale_source": rev.stdout.strip(),
         "telltale_version": version,
         "telltale_lab_revision": lab_revision,
